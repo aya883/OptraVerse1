@@ -52,10 +52,11 @@ public class CvAnalysisService {
         optimization.setOptimizedScore(optimizationResult.getOptimizedCvScore());
         optimization.setOptimizedCvText(optimizationResult.getOptimizedCvText());
         optimization.setTargetJobTitle(targetJobTitle);
+        List<SkillGapDto> skillGaps = skillGapResult.getSkillGaps();
         optimization.setMissingSkills(toJson(
-                skillGapResult.getSkillGaps().stream()
-                        .map(SkillGapDto::getSkill)
-                        .toList()));
+                skillGaps != null
+                        ? skillGaps.stream().map(SkillGapDto::getSkill).toList()
+                        : List.of()));
         optimizationRepository.save(optimization);
 
         return buildResponse(savedAnalysis, optimizationResult, skillGapResult);
