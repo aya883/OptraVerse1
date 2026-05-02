@@ -25,12 +25,25 @@ public class User {
 
     private String language;
 
+    private String name;
+    private String prenom;
+    private String phone;
+    private String cin;
+    private String address;
+    private String profilePicture;
+    private String resume;
+    private String company;
+    private String position;
+    private String industry;
+    private String website;
+    private String companyLogo;
+
     private boolean emailVerified = false;
 
-    private String verificationToken;      // ← NOUVEAU
+    private String verificationToken;
 
-    private String resetPasswordToken;     // ← NOUVEAU
+    private String resetPasswordToken;
 
     @CreationTimestamp
-    private LocalDateTime createdAt;       // ← NOUVEAU
+    private LocalDateTime createdAt;
 }
